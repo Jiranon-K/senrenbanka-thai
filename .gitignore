@@ -9,6 +9,7 @@
 !/.github/
 
 !/docs/
+/docs/plans/live-subtitle-editor.md
 
 !/site/
 /site/__pycache__/
@@ -18,6 +19,7 @@
 /tools/xdelta/
 /tools/GARbro/
 /tools/_dl/
+/tools/editor/
 /tools/**/__pycache__/
 /tools/gui/ui/bg.png
 /tools/gui/ui/icon.ico
