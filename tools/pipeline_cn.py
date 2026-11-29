@@ -31,6 +31,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import paths as P
 import scenario
 import corpus
+import thai_marks
 
 CORPUS = corpus.ALL_AGES_CORPUS
 LAYOUT = CORPUS.layout
@@ -58,7 +59,8 @@ def cmd_export():
         for n, x in enumerate(LAYOUT.choices(d)):
             lang = x["language"]
             en = lang[1]["text"] if isinstance(lang[1], dict) else ""
-            rows.append([name, "ch%d" % n, "(choice)", lang[CN]["text"], en,
+            rows.append([name, "ch%d" % n, "(choice)",
+                         thai_marks.restore(lang[CN]["text"]), en,
                          prev.get((name, "ch%d" % n), "")])
     with open(P.CSV_CN, "w", encoding="utf-8-sig", newline="") as f:
         w = csv.writer(f); w.writerow(["file","idx","speaker_en","jp","en","th"]); w.writerows(rows)

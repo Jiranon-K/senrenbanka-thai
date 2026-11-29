@@ -753,7 +753,15 @@ def test_translation_lint():
                for found in findings if found.severity == MAJOR), [])
 
 
+def test_thai_marks_do_not_collide():
+    print("=" * 70)
+    print("thai marks — วรรณยุกต์ไม่จมกับสระบนและไม่ทับหางพยัญชนะ (RULES.md R18)")
+    import test_thai_marks
+    test_thai_marks.run(chk, skip)
+
+
 def main():
+    test_thai_marks_do_not_collide()
     test_layouts_differ()
     test_corpus_layouts()
     test_thai_shared_with_later_slots()

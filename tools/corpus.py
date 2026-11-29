@@ -11,6 +11,7 @@ import freemote
 import paths as P
 import scenario
 import targets
+import thai_marks
 import tsv
 import ui_assets
 import xp3
@@ -25,6 +26,11 @@ def write_thai(block: list, thai: str, share_later_slots: bool) -> None:
     if share_later_slots:
         for later_slot in block[CN + 1:]:
             later_slot[1] = thai
+
+
+def write_choice(choice: dict, thai: str) -> None:
+    written = {"searchtext": thai, "speechtext": thai, "text": thai_marks.place(thai)}
+    choice.update({key: text for key, text in written.items() if key in choice})
 
 
 @dataclass(frozen=True)
@@ -81,16 +87,14 @@ def apply(c: Corpus, sub: str | None = None) -> tuple[int, int]:
         for i, b in enumerate(c.layout.blocks(d)):
             r = be and be.get(i)
             if r and r["th"].strip():
-                write_thai(b, r["th"], share_later_slots)
+                write_thai(b, thai_marks.place(r["th"]), share_later_slots)
                 if r["speaker_en"].strip():
                     b[CN][0] = r["speaker_en"]
                 n += 1
         for i, x in enumerate(c.layout.choices(d)):
             r = ce and ce.get(i)
             if r and r["th"].strip():
-                for k in ("searchtext", "speechtext", "text"):
-                    if k in x["language"][CN]:
-                        x["language"][CN][k] = r["th"]
+                write_choice(x["language"][CN], r["th"])
                 cn += 1
         tot += n
         ctot += cn
