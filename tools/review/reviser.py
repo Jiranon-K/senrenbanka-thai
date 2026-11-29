@@ -11,6 +11,8 @@ from .workspace import Workspace, mt
 
 FULL_RETRANSLATION = "FULL"
 ACCEPTANCE_RULES = ("F1", "F2", "F3", "F5", "F6", "N2")
+OWNER_ONLY_RULES = frozenset({"L5"})
+REVISION_RULES = tuple(rule for rule in lint.RULES if rule not in OWNER_ONLY_RULES)
 LINE_BREAKS = str.maketrans({"\t": " ", "\r": " ", "\n": " "})
 
 SCHEMA = {
@@ -39,7 +41,7 @@ def open_findings(record: Record, tables: Tables, flags: list, revision: Revisio
         return []
     if revision and revision.after == record.th:
         return flags
-    mechanical = lint.lint_record(record, tables)
+    mechanical = lint.lint_record(record, tables, REVISION_RULES)
     return mechanical + ([full_retranslation(record)] if full else []) + flags
 
 
