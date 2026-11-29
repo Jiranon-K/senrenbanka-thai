@@ -78,6 +78,7 @@ REVERED_IN_JAPANESE = ("女神", "神様", "神さま", "祟り神", "姫", "殿
 
 WORDS_FROM_OUTSIDE_THE_SETTING = ("อาตี๋", "อาหมวย", "อาเฮีย", "อาเจ๊", "อาม่า", "อากง",
                                   "ยัยบ๊อง", "อะจ๊าก", "ไอ้หยา")
+HOSTILE_INTERJECTIONS = ("เฮ้ย", "เห้ย")
 
 THAI_BLOCK_START, THAI_BLOCK_END = 0x0E00, 0x0E7F
 PRINTABLE_ASCII_START, PRINTABLE_ASCII_END = 0x20, 0x7E
@@ -186,6 +187,12 @@ def words_from_outside_the_setting(record: Record, tables: Tables) -> list[Findi
         if used else []
 
 
+def hostile_interjection(record: Record, tables: Tables) -> list[Finding]:
+    used = [word for word in HOSTILE_INTERJECTIONS if word in record.th]
+    return [finding(record, "L5", MINOR, "interjection that sounds like picking a fight: "
+                    + " ".join(used))] if used else []
+
+
 def wrapping_brackets(text: str) -> tuple[str, str] | None:
     opening, closing = mt.opener(text), mt.closer(text)
     return (opening, closing) if OUTER_BRACKETS.get(opening) == closing else None
@@ -238,8 +245,6 @@ def format_tags(record: Record, tables: Tables) -> list[Finding]:
         problems.append("%d format tags in Japanese, %d in Thai" % (japanese_tags, thai_tags))
     if len(UTTERANCE_BREAK.findall(record.jp)) != len(UTTERANCE_BREAK.findall(record.th)):
         problems.append("line breaks between quoted utterances differ")
-    elif record.th.count(LITERAL_LINE_BREAK) > record.jp.count(LITERAL_LINE_BREAK):
-        problems.append("more literal line breaks than the Japanese")
     if any(record.jp.count(bracket) != record.th.count(bracket)
            for bracket in EMPHASIS_BRACKETS):
         problems.append("emphasis bracket count differs")
@@ -301,6 +306,7 @@ RULES = {
     "C3": kinship_side,
     "C5": royal_vocabulary,
     "L2": words_from_outside_the_setting,
+    "L5": hostile_interjection,
     "N1": glossary_term_missing,
     "N2": glossary_forbidden_rendering,
     "F1": quote_brackets,

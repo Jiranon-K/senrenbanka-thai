@@ -164,8 +164,11 @@ class Form(unittest.TestCase):
         self.assertEqual(rules_hit(record("「ทดสอบ」", jp="「これは\\n試験です」"), "F4"), [])
         self.assertEqual(rules_hit(record("「ทด\\nสอบ」", jp="「これは\\n試験です」"), "F4"), [])
 
-    def test_thai_must_not_add_line_breaks(self):
-        self.assertEqual(rules_hit(record("「ทด\\nสอบ」"), "F4"), ["F4"])
+    def test_thai_may_add_line_breaks_inside_an_utterance(self):
+        self.assertEqual(rules_hit(record("「ประโยคแรกที่ยาว\\nประโยคหลังที่ยาว」"), "F4"), [])
+
+    def test_thai_must_not_split_one_utterance_into_two(self):
+        self.assertEqual(rules_hit(record("「เฮ?」\\n「หา?」"), "F4"), ["F4"])
 
     def test_emphasis_brackets_keep_their_count(self):
         emphasised = "これは【試験】です"
@@ -231,6 +234,15 @@ class WordsFromOutsideTheSetting(unittest.TestCase):
         self.assertEqual(rules_hit(record("「ฉันก็รู้สึกเหมือนกันนะ」"), "L2"), [])
 
 
+class HostileInterjection(unittest.TestCase):
+    def test_fighting_interjection_in_either_spelling(self):
+        for thai in ("「เฮ้ย！」", "「เฮ้ยยยยย！」", "「เห้ย！」"):
+            self.assertEqual(rules_hit(record(thai), "L5"), ["L5"], thai)
+
+    def test_friendly_call_passes(self):
+        self.assertEqual(rules_hit(record("「เฮ้ นี่ๆ เดี๋ยว」"), "L5"), [])
+
+
 class Summarization(unittest.TestCase):
     LONG = "「" + "これは長い試験の文です" * 3 + "」"
 
@@ -268,8 +280,8 @@ class Command(unittest.TestCase):
 
     def test_every_rule_is_registered(self):
         self.assertEqual(sorted(lint.RULES),
-                         ["C1", "C3", "C5", "F1", "F2", "F3", "F4", "F5", "F6", "L2", "N1", "N2",
-                          "S2"])
+                         ["C1", "C3", "C5", "F1", "F2", "F3", "F4", "F5", "F6", "L2", "L5", "N1",
+                          "N2", "S2"])
 
 
 if __name__ == "__main__":

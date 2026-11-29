@@ -76,6 +76,7 @@ python tools/track.py set <ไฟล์.scn> verified              # หลั�
 ## Font (ทำครั้งเดียว, เสร็จแล้ว)
 ```
 python tools/build_thai_font.py   # merge CJK punct (【】「」『』、。・〜♪！？（）) เข้า Sarabun -> Sarabun-merged.ttf + 3 SC variants
+python tools/build_thai_font.py marks   # เติมวรรณยุกต์ที่จัดตำแหน่งแล้ว (thai_marks.py) ลง variants ที่มีอยู่
 python tools/rebuild_fonts.py     # แทน SourceHanSansSC-{Reg,Bold,Heavy} ใน data.xp3 ด้วย merged variant (keystream)
 ```
 - ชื่อตัวละคร cn ห่อด้วย `【】` (U+3010/3011 ตาม `dataxp3/main/syslangtext_cn.ini`) → ต้องมี glyph นี้

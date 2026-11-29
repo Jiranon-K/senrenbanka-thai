@@ -45,9 +45,10 @@ pipeline live in [RULES.md](RULES.md) and are a different list.
 | ID | Rule | Enforcer |
 |---|---|---|
 | L1 | Use natural, contemporary Thai that people say today. Casual lines may use current colloquial words that have stayed in use for years (โคตร, ชิล, เนียน, มโน, ฟิน, เว่อร์). Stiff literal phrasing is a fault where the Japanese is casual. | reviewer |
-| L2 | Slang level matches the Japanese line. Plain Japanese stays plain Thai. Narration and Murasame never use slang. Chat spellings and 555 never appear. Dated forms are not used: ตู, เอ็ง, ยัยบ๊อง, ตาบ้า, อะจ๊าก, ไอ้หยา. Thai-Chinese family words (อาตี๋, อาหมวย, อาเฮีย, อาเจ๊, อาม่า, อากง) never stand in for a Japanese pronoun or name. | lint (the Thai-Chinese family words, ยัยบ๊อง, อะจ๊าก, ไอ้หยา), reviewer |
+| L2 | Slang level matches the Japanese line. Plain Japanese stays plain Thai. Narration and Murasame never use slang. Chat spellings and 555 never appear, except หรอครับ, which the owner chose over เหรอครับ. Dated forms are not used: ตู, เอ็ง, ยัยบ๊อง, ตาบ้า, อะจ๊าก, ไอ้หยา. Thai-Chinese family words (อาตี๋, อาหมวย, อาเฮีย, อาเจ๊, อาม่า, อากง) never stand in for a Japanese pronoun or name. | lint (the Thai-Chinese family words, ยัยบ๊อง, อะจ๊าก, ไอ้หยา), reviewer |
 | L3 | Ritual set phrases are translated by function (いただきます, ただいま, お疲れ様), unless a joke depends on the Japanese form. | reviewer |
 | L4 | Screams, gasps and sound effects become Thai sound words that fit the emotion, not a syllable copy of the kana. Lengthening repeats a final letter a few times and matches the length of the voiced line. | reviewer |
+| L5 | เฮ้ย is not used, because it sounds like picking a fight in Thai. A call or a protest (おい, おーい, こら, ちょっ, "Hey") is เฮ้, นี่, นี่ๆ or เดี๋ยว. A startled reaction is หา, โห, เหวอ or อ๊ะ. A battle shout is ย้าก. | lint (เฮ้ย, เห้ย), reviewer, owner |
 
 ## Terms and names
 
@@ -65,7 +66,7 @@ pipeline live in [RULES.md](RULES.md) and are a different list.
 | F1 | A Thai line opens and closes with the same quote bracket as its Japanese line, and has none when the Japanese has none. | lint |
 | F2 | No kana or kanji remains in a Thai line. | lint |
 | F3 | A Thai line is not empty when its Japanese line has words. | lint |
-| F4 | Size tags keep their count. Ruby readings are dropped. A literal `\n` between two quoted utterances is kept. Any other `\n` in the Japanese is Japanese line wrapping: the Thai line may drop it, and never has more than the Japanese. Emphasis brackets `【】` appear in the Thai line exactly as often as in its Japanese line. | lint |
+| F4 | Size tags keep their count. Ruby readings are dropped. A literal `\n` between two quoted utterances is kept. Any other `\n` in the Japanese is Japanese line wrapping: the Thai line may drop it. A Thai line may add a `\n` the Japanese does not have, to wrap at a word instead of inside one (F6 applies). Emphasis brackets `【】` appear in the Thai line exactly as often as in its Japanese line. | lint |
 | F5 | A Thai line uses only characters the game font draws: Thai, ASCII, and the punctuation `「」『』【】（）、。・〜～…―—！？♪“”‘’`. A Japanese censor mark such as ○ becomes `*`, and ☆ becomes ♪. | lint |
 | F6 | A literal `\n` never strands a fragment. No line is left empty, and a piece shorter than six letters stands alone only after a finished sentence or as its own quoted utterance. A line that fits the text box without the break has none. | lint (fragments); the fit is measured by hand against the 1154 px text box |
 

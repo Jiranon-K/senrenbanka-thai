@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
-import os, sys
+import glob, os, sys
 sys.stdout.reconfigure(encoding="utf-8")
 from fontTools.ttLib import TTFont
+from fontTools.pens.recordingPen import DecomposingRecordingPen
+from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.pens.cu2quPen import Cu2QuPen
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import paths as P
+import thai_marks
 FD = P.FONTS
 SHS_DIR = os.path.join(P.EXTRACT_DATA, "font")
 PUNCT = [0x300C, 0x300D, 0x300E, 0x300F, 0x3010, 0x3011, 0x3001, 0x3002, 0x30FB, 0x301C,
@@ -53,6 +56,7 @@ def merge_glyphs():
         if 0x25CC in t.cmap:
             del t.cmap[0x25CC]; removed25 += 1
     print(f"  removed U+25CC from {removed25} cmap subtable(s) (krkrz mark-advance fix)")
+    add_placed_marks(dst)
     out = os.path.join(FD, "Sarabun-merged.ttf")
     dst.save(out)
     sz = os.path.getsize(out)
@@ -63,6 +67,37 @@ def merge_glyphs():
           f"kana={cnt(0x3040,0x30FF)} total={len(cm)} | U+25CC={'IN(!)' if 0x25CC in cm else 'gone'}")
     miss = [hex(cp) for cp in (0x65B0, 0x6E38, 0x5B58, 0x3042, 0x30A2, 0x266A, 0x300C) if cp not in cm]
     print("  spot-check (新游存 あ ア ♪ 「) missing:", miss or "none")
+
+def moved_glyph(font, source, shift):
+    recording = DecomposingRecordingPen(font.getGlyphSet())
+    font.getGlyphSet()[source].draw(recording)
+    pen = TTGlyphPen(None)
+    recording.replay(TransformPen(pen, (1, 0, 0, 1, *shift)))
+    return pen.glyph()
+
+def add_placed_marks(font):
+    cmap = font.getBestCmap()
+    glyf, hmtx = font["glyf"], font["hmtx"]
+    order = font.getGlyphOrder()
+    added = {code: variant for variant, code in thai_marks.CODEPOINTS.items() if code not in cmap}
+    glyphs = {code: moved_glyph(font, variant.glyph, variant.shift) for code, variant in added.items()}
+    for code, glyph in glyphs.items():
+        name = "uni%04X" % code
+        glyf[name] = glyph
+        glyph.recalcBounds(glyf)
+        hmtx[name] = (0, glyph.xMin)
+        if name not in order: order.append(name)
+    font.setGlyphOrder(order)
+    for table in font["cmap"].tables:
+        if table.isUnicode():
+            table.cmap.update({code: "uni%04X" % code for code in glyphs})
+
+def update_variants():
+    for path in sorted(glob.glob(os.path.join(P.FONT_VARIANTS, "*.ttf"))):
+        font = TTFont(path)
+        add_placed_marks(font)
+        font.save(path)
+        print(f"  placed marks: {path} ({os.path.getsize(path)/1048576:.2f} MB)")
 
 def make_variants():
     vdir = os.path.join(FD, "variants"); os.makedirs(vdir, exist_ok=True)
@@ -80,5 +115,8 @@ def make_variants():
         print(f"  variant {w}: {out}  family={fam!r}")
 
 if __name__ == "__main__":
-    merge_glyphs()
-    make_variants()
+    if sys.argv[1:] == ["marks"]:
+        update_variants()
+    else:
+        merge_glyphs()
+        make_variants()

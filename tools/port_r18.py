@@ -80,6 +80,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import paths as P
 import scenario
 import corpus
+import thai_marks
 import tsv
 
 CORPUS = corpus.R18_CORPUS
@@ -146,7 +147,7 @@ def cmd_align():
         matched = 0
         for k, bi in enumerate(dst_idx_kept):
             b = dst_blocks[bi]
-            jp, en, cn_txt = b[0][1], b[1][1], b[CN][1]
+            jp, en, cn_txt = b[0][1], b[1][1], thai_marks.restore(b[CN][1])
             th, origin = "", "NEW"
             if k in amap:
                 r = src["blocks"][amap[k]]
@@ -158,12 +159,12 @@ def cmd_align():
             rows.append([name, bi, b[1][0] or "", jp, en, cn_txt, th, origin])
 
         src_ch = [r["jp"] for r in src["choices"]] if src else []
-        dst_ch = [x["language"][CN]["text"] for x in dst_choices]
+        dst_ch = [thai_marks.restore(x["language"][CN]["text"]) for x in dst_choices]
         cmap = _align(src_ch, dst_ch)
         cmatched = 0
         for k, x in enumerate(dst_choices):
             en = x["language"][1]["text"] if isinstance(x["language"][1], dict) else ""
-            cn_txt = x["language"][CN]["text"]
+            cn_txt = dst_ch[k]
             th, origin = "", "NEW"
             if k in cmap:
                 r = src["choices"][cmap[k]]

@@ -147,6 +147,11 @@ class Reviser(StageCase):
             space = synthetic.build_workspace(directory, [record("「ขอบคุณค่ะ」")])
             self.assertEqual(quietly(reviser.STAGE.select_requests, space, SELECTION), [])
 
+    def test_interjection_left_to_the_owner_is_not_sent(self):
+        with tempfile.TemporaryDirectory() as directory:
+            space = synthetic.build_workspace(directory, [record("「เฮ้ย！」")])
+            self.assertEqual(quietly(reviser.STAGE.select_requests, space, SELECTION), [])
+
     def test_reviewer_flags_join_the_lint_findings(self):
         workspace.write_shapes(self.space.flags_file(CHAPTER), [
             Finding(CHAPTER, "3", "S1", "major", "wrong meaning", "reviewer")])
