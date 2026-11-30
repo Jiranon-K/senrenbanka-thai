@@ -11,12 +11,8 @@ sys.stdout.reconfigure(encoding="utf-8")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import paths as P
 import scenario
+from routes import route_of
 H_KEYWORDS = ["初体験", "オナニー", "２回目", "いちゃラヴ", "その後"]
-
-def route_of(name):
-    for kw, r in [("芳乃","Yoshino"),("茉子","Mako"),("ムラサメ","Murasame"),("レナ","Lena"),("サブ","Sub")]:
-        if kw in name: return r
-    return "Common"
 
 def is_h(name):
     return any(k in name for k in H_KEYWORDS)

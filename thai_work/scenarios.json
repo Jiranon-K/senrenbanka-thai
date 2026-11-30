@@ -36,14 +36,14 @@
  },
  {
   "file": "006・レナ登場ver1.03.ks.scn",
-  "route": "Lena",
+  "route": "Common",
   "is_h": false,
   "blocks": 627,
   "choices": 2
  },
  {
   "file": "007・レナ転入ver1.03.ks.scn",
-  "route": "Lena",
+  "route": "Common",
   "is_h": false,
   "blocks": 585,
   "choices": 0

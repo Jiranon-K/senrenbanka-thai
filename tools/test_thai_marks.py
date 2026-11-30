@@ -6,6 +6,7 @@ import os
 import tempfile
 
 import corpus
+import line_wrap
 import paths
 import scenario
 import thai_marks
@@ -45,7 +46,11 @@ def check_game_script(check) -> None:
         _write_csv(csv_path)
         with open(os.path.join(directory, "900.ks.json"), "w", encoding="utf-8") as handle:
             json.dump({"texts": [block], "selects": [choice]}, handle)
-        corpus.apply(corpus.Corpus("test", directory, directory, csv_path, scenario.R18))
+        wrapping, line_wrap.AUTO_WRAP = line_wrap.AUTO_WRAP, False
+        try:
+            corpus.apply(corpus.Corpus("test", directory, directory, csv_path, scenario.R18))
+        finally:
+            line_wrap.AUTO_WRAP = wrapping
         with open(os.path.join(directory, "900.ks.json"), encoding="utf-8") as handle:
             built = json.load(handle)
     check("บทพูดที่ส่งเข้าเกมใช้อักษรที่จัดตำแหน่งแล้ว",

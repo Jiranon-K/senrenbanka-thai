@@ -3,7 +3,7 @@
 **86/86 packed · 7 verified**
 
 
-## Common  (13/13 packed)
+## Common  (15/15 packed)
 
 | file | lines | choices | H | status |
 |---|--:|--:|:-:|---|
@@ -12,6 +12,8 @@
 | 003・巫女の秘密ver1.11.ks.scn | 961 | 0 |  | 📦 packed |
 | 004・学院初日ver1.04.ks.scn | 490 | 0 |  | 📦 packed |
 | 005・鍛錬ver1.04.ks.scn | 313 | 0 |  | 📦 packed |
+| 006・レナ登場ver1.03.ks.scn | 627 | 2 |  | 📦 packed |
+| 007・レナ転入ver1.03.ks.scn | 585 | 0 |  | 📦 packed |
 | 008・仕切り直しver1.02.ks.scn | 193 | 0 |  | 📦 packed |
 | 009・謎の欠片ver1.03.ks.scn | 781 | 0 |  | 📦 packed |
 | 010・リフレッシュver1.04.ks.scn | 1212 | 9 |  | 📦 packed |
@@ -78,12 +80,10 @@
 | 209・茉子－暴走改編ver1.01.ks.scn | 996 | 0 |  | 📦 packed |
 | 210・茉子－エピローグver1.00.ks.scn | 201 | 0 |  | 📦 packed |
 
-## Lena  (17/17 packed)
+## Lena  (15/15 packed)
 
 | file | lines | choices | H | status |
 |---|--:|--:|:-:|---|
-| 006・レナ登場ver1.03.ks.scn | 627 | 2 |  | 📦 packed |
-| 007・レナ転入ver1.03.ks.scn | 585 | 0 |  | 📦 packed |
 | 414レナ・イザナウ.ks.scn | 724 | 0 |  | 📦 packed |
 | 415レナ・欠片吸収.ks.scn | 451 | 0 |  | 📦 packed |
 | 416レナ・クレイジーファイト.ks.scn | 633 | 0 |  | 📦 packed |

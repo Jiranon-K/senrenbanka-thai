@@ -8,6 +8,7 @@ import os
 from dataclasses import dataclass
 
 import freemote
+import line_wrap
 import paths as P
 import scenario
 import targets
@@ -83,11 +84,13 @@ def apply(c: Corpus, sub: str | None = None) -> tuple[int, int]:
         with open(jf, encoding="utf-8") as f:
             d = json.load(f)
         n = cn = 0
-        share_later_slots = tsv.prefix(name) in SHARES_THAI_WITH_LATER_SLOTS
+        chapter = tsv.prefix(name)
+        share_later_slots = chapter in SHARES_THAI_WITH_LATER_SLOTS
         for i, b in enumerate(c.layout.blocks(d)):
             r = be and be.get(i)
             if r and r["th"].strip():
-                write_thai(b, thai_marks.place(r["th"]), share_later_slots)
+                thai = line_wrap.for_game(chapter, r["th"])
+                write_thai(b, thai_marks.place(thai), share_later_slots)
                 if r["speaker_en"].strip():
                     b[CN][0] = r["speaker_en"]
                 n += 1
