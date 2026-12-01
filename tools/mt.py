@@ -44,7 +44,7 @@ Register — match the original, never coarser
   He calls Murasame มุราซาเมะจัง, Yoshino คุณโทโมทาเกะ (later โยชิโนะ), Mako คุณฮิตาจิ (later มาโกะ).
 - Murasame: archaic ข้า / เจ้า, calls Masaomi นายท่าน; old-fashioned endings (…นัก, …หรือ, …เถิด).
 - Yoshino: ฉัน, polite ค่ะ/คะ, calls him คุณอาริจิ (later มาซาโอมิคุง/มาซาโอมิ when JP changes).
-- Mako: ฉัน (ดิฉัน when formal), polite ค่ะ/คะ, calls Yoshino ท่านโยชิโนะ, him คุณอาริจิ.
+- Mako: ฉัน (never ดิฉัน), polite ค่ะ/คะ, calls Yoshino ท่านโยชิโนะ, him คุณอาริจิ.
 - Lena: หนู or ฉัน with ค่ะ/คะ, slightly odd foreigner phrasing when the JP has it, calls him มาซาโอมิ.
 - Koharu: หนู/ฉัน, casual, calls him พี่ชาย and her brother พี่เร็น.
 - Roka: ฉัน, casual big-sister tone, calls Masaomi มะบง.

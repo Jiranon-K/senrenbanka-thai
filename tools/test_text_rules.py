@@ -23,7 +23,7 @@ class ProblemsInOneLine(unittest.TestCase):
     def test_each_rule_catches_its_fault(self):
         for thai, rule in (("คุณอาซาทาเกะ", "name"), ("๕๐๐ ปี", "thai-digit"),
                            ("นี้่", "double-tone"), ("สมบููรณ์", "double-vowel"), ("เเละ", "double-e"),
-                           ("จาーง", "kana"), ("「เอ๊ะ", "bracket"), ("โอเค☆", "font")):
+                           ("จาーง", "kana"), ("ดิฉันค่ะ", "pronoun"), ("ศาลเจ้าทาเทมิ", "name"), ("「เอ๊ะ", "bracket"), ("โอเค☆", "font")):
             self.assertEqual(rules_in(thai), [rule], thai)
 
     def test_one_wrong_name_is_reported_once(self):
