@@ -14,8 +14,8 @@ vocabulary in [CONTEXT.md](../../CONTEXT.md).
 - Do not assume the repository root is the game folder. `tools/paths.py` walks up until it finds
   `SenrenBanka.exe`.
 - `docs/` is allowed for README illustrations: screenshots of the installer we wrote, and
-  in-game screenshots under `docs/screenshots/`. That is the R12 exception and covers screenshots
-  only, never a file extracted from the game.
+  in-game screenshots under `docs/screenshots/`. The website's game art lives in
+  `site/assets/art/`. Both are R12 exceptions.
 - `tools/` is allowed for our own scripts and guides. Third-party binaries stay out
   (`FreeMote/`, `xdelta/`, `GARbro/`, `_dl/`).
 - The one third-party binary that is committed is `tools/gui/ui/fonts/Sarabun-*.ttf`. The Open

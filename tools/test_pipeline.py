@@ -680,6 +680,23 @@ def test_screenshots_rule():
     chk("docs/screenshots มีแต่ไฟล์ภาพ", [f for f in files if not f.lower().endswith((".webp", ".png", ".jpg"))], [])
 
 
+def test_site_art_rule():
+    print("=" * 70)
+    print("R12 — ภาพจากเกมบนหน้าเว็บเป็น WebP และกว้างไม่เกิน 1920 px")
+    if not _has_pil("R12 site art"):
+        return
+    from PIL import Image
+    art = os.path.join(P.REPO, "site", "assets", "art")
+    files = sorted(os.listdir(art)) if os.path.isdir(art) else []
+    wide = []
+    for f in [name for name in files if name.endswith(".webp")]:
+        with Image.open(os.path.join(art, f)) as im:
+            if im.width > 1920:
+                wide.append("%s %dpx" % (f, im.width))
+    chk("ภาพหน้าเว็บกว้างไม่เกิน 1920 px", wide, [])
+    chk("site/assets/art มีแต่ไฟล์ WebP", [f for f in files if not f.endswith(".webp")], [])
+
+
 def test_no_comments():
     print("=" * 70)
     print("code rules — โค้ดไม่มีคอมเมนต์หรือ docstring")
@@ -782,6 +799,7 @@ def main():
     test_ui_labels()
     test_ui_render_helpers()
     test_screenshots_rule()
+    test_site_art_rule()
     test_no_comments()
     test_translation_lint()
 
