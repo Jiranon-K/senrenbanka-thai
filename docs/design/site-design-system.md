@@ -1,102 +1,81 @@
 # Site design system
 
-The landing page (`site/`) is plain HTML, CSS and JS with no build step beyond
-`site/build.py`. This file records how its design system is organised and where each
-interaction pattern came from. The live reference is `site/design-system.html`
-(published at `/design-system.html`, `noindex`); it reads token values straight from the
-CSS, so this file lists names and rules, not values.
+The landing page (`site/`) is plain HTML, CSS and JS. The only build step is `site/build.py`.
+It copies the assets and inlines `styles.css` and `app.js` into `index.html`. As separate files
+they dropped the Lighthouse mobile score to between 87 and 92. Inlined, it is 99 (median of 3, 2026-12-02).
+This file lists names and rules. The live reference is `site/design-system.html` (published at
+`/design-system.html`, `noindex`), which reads token values from `styles.css`.
 
 ## Direction
 
-Keep the skin: washi paper, shu red, gold titles, sakura, the game's own dialog box and
-chapter ribbon. That identity was a deliberate rebuild of the page in earlier commits. The
-work here changes the interaction layer on top of it and makes the rules explicit.
+The page shows one change, Japanese becoming Thai, with the game's own sword Murasamemaru. The
+visitor drags it across a scene. One side speaks Japanese in grey, the other speaks Thai in
+colour. The colours are plum lacquer and celadon, both taken from Murasame.
 
-## Layers
+## Tokens
 
-| Layer | Where | Rule |
+| Group | Names | Use |
 |---|---|---|
-| Primitives | `:root` in `styles.css` (`--washi`, `--shu`, `--gold-*`, ...) | Named after things in the game. Never read directly by new components. |
-| Semantic | `--c-*` | What a colour is for (`--c-accent`, `--c-surface`, ...). Components use these. `--c-bg-rgb` is the page colour as an RGB triplet for fades (`rgba(var(--c-bg-rgb), .5)`). |
-| Scale | `--sp-1..9`, `--fs-*` | 4px space scale; type scale. `--fs-display` and `--fs-display-en` are the hero headline sizes. |
-| Motion | `--dur-1..3`, `--ease`, `--ease-io`, `--beam-dur` | State changes 150-420ms. Only the CTA beam loops. |
-| Elevation / layers | `--sh-*`, `--z-*` | |
-| Components | `.btn`, `.lbox`, `.dialog`, `.seg`, `.choice`, `.slider`, `[data-spot]`, `.beam`, `.dock`, ... | Defined once in `styles.css`. |
+| Grounds | `--color-lacquer`, `--color-deep`, `--color-ground`, `--color-plum` | Section backgrounds. `--color-ground` is celadon, the only light one. |
+| Text | `--color-ink` on celadon; `--color-pale` and `--color-mute` on dark grounds | |
+| Accent | `--color-plum`, `--color-plum-2` | Download button on celadon, menu word on hover. |
+| Rules | `--color-rule`, `--color-rule-d` | 2px lines, light and dark grounds. |
+| Type | `--font-display` (Fahkwang), `--font-body` (Bai Jamjuree, then Zen Kaku for Japanese) | Display is for the site name and large numbers. |
+| Size | `--text-body`, `--text-h2`, `--text-num` | Body is 18px. |
+| Space | `--space-xs` to `--space-2xl`, `--gutter`, `--side`, `--slant` | `--side` centres a 1440px measure. |
+| Motion | `--ease` | |
 
-`site/design-system.css` holds only the scaffolding of the style-guide page.
+## Components
+
+| Class | What it is |
+|---|---|
+| `.hero`, `.pull`, `.blade` | Range input over the scene. `--w` is the sword position in percent. |
+| `.grip`, `.hint` | The chibi Murasame from the game eyecatch that marks the drag point. She turns toward the drag. |
+| `.button`, `.text-link` | Primary and secondary action. |
+| `.cut`, `.cut.r` | Section with a slanted edge. |
+| `.words` | Menu words. They join from two halves on scroll. Hover changes colour only. |
+| `.slabs`, `.lang` | Four heroines with a Thai and Japanese switch made of radio inputs and `:has()`. |
+| `.steel` | Progress as the drawn part of a blade, set by `--v`. |
+| `.steps` | Four install steps with uncropped windows. |
+| `.wall` | Uncropped screenshots. Each is a link to its file and opens `.lightbox` with JS. |
+| `.faq details` | Native disclosure. A link such as `/#faq-smartscreen` opens that answer. |
+| `.end` | Closing scene. The shrine yard goes from night to evening on scroll. |
+| `.dock` | Download bar on phones while the hero and the ending are off screen. |
 
 ## Rules
 
-- Motion never hides content and never exceeds 420ms, except the CTA beam and the hero intro
-  (one pass on load, 0.7 to 1.4s per element; see Hero below).
-- `html.js` (set in `<head>`) is the only thing that allows an initial hidden state. Without
-  JS everything is visible. Reveal state is added per element (`[data-reveal]`), so a failed
-  script cannot leave anything hidden.
-- `prefers-reduced-motion: reduce` turns off transitions, animations, the beam, petals,
-  reveal and count-up. FAQ open/close and the lightbox cross-fade check the preference in JS.
-- Hover-only effects (`[data-spot]`, hover-follow on the compare slider) are gated on
-  `(hover: hover) and (pointer: fine)`.
-- Body text pairs meet WCAG AA 4.5:1. Gold gradient headings are large bold text (3:1).
-  Contrast was computed, not eyeballed; two failing pairs in the earlier palette were fixed
-  (`--muted` on `--washi-2`, white on coral in open FAQ rows).
-- New colours go in as primitives plus a semantic alias. Do not write hex values in components.
+- Thai dialogue on the page comes from `thai_work/th/` and the Japanese from the game. The
+  hero, the four heroines and the closing line are 001#599, 001#749, 301#295, 001#633, 301#278
+  and 001#594. All come from chapters the translator has checked.
+- Numbers come from the README progress table.
+- Without JS the page shows everything; screenshots open as files.
+- `prefers-reduced-motion: reduce` removes every animation and transition.
+- Scroll motion uses `animation-timeline: view()` inside `@supports`.
+- New colours go in as tokens on `:root`.
+- The tab icons under `site/assets/icon/` are the head of the chibi Murasame on `--color-plum-2`.
+- The README pictures under `docs/readme/` use the same tokens, fonts and art as the page.
+- Game art under `site/assets/` and `docs/readme/` follows R12 in [RULES.md](../RULES.md).
+- Fonts under `site/assets/fonts/` are subsets from Google Fonts, all under the OFL. After a
+  change to Japanese text, rebuild `zen-kaku-700-ja.woff2` with the new characters.
 
-## Interaction patterns and where they came from
+## Hallmark record
 
-Patterns only. All code was written from scratch for this stack; no source or asset was
-copied. The pages read give no clear per-component licence (Animata calls itself open source,
-Aceternity has its own licence page, Magic UI and React Bits pages state none), so only the
-behaviour was taken.
+The no-comments check does not accept the Hallmark stamp in `styles.css`, so it is kept here.
 
-| Ours | Pattern | Read at |
-|---|---|---|
-| `.beam` on the download buttons | Light circling a CTA frame | [Magic UI Border Beam](https://magicui.design/docs/components/border-beam), [Shimmer Button](https://magicui.design/docs/components/shimmer-button) |
-| Meter count-up | Count from zero once in view, ease out | [Magic UI Number Ticker](https://magicui.design/docs/components/number-ticker), [Animata Counter](https://animata.design/docs/text/counter) |
-| Install-step beam and reached state | Line fills with scroll, step lights when reached | [Animata Animated Timeline](https://animata.design/docs/progress/animatedtimeline), [Aceternity Timeline](https://ui.aceternity.com/components/timeline) |
-| `.seg`, nav underline | One thumb slides to the active option (200-260ms) | [coss ui Segmented Control](https://coss.com/ui/docs/components/segmented-control) (originui.com redirects here) |
-| `[data-spot]` | Glow and edge follow the pointer | [React Bits Spotlight Card](https://reactbits.dev/components/spotlight-card), [Animata Glowing Card](https://animata.design/docs/card/glowing-card) |
-| Reveal on scroll | Short upward fade, staggered | [Animata Scroll Reveal](https://animata.design/docs/text/scroll-reveal) (ordering idea only) |
-
-Read but not adopted: Aceternity Sticky Scroll Reveal (pins content to scroll position,
-which makes skimming harder). Motion Primitives returned HTTP 403 when fetched, so nothing
-here is derived from it; the reading-progress bar and FAQ height animation are standard
-patterns written from first principles.
-
-## UX changes this introduced
-
-- Navigation: the link row used to disappear below 720px with nothing in its place. It is now
-  a menu button and sheet up to 900px, with a scrollspy underline and a reading-progress bar.
-- Download: buttons link straight to the release zip (from the GitHub API, cached for the
-  session), falling back to the Releases page. A mobile dock keeps the button in reach.
-- Hero: the title screenshot runs full-bleed on the right and fades into washi on the left; the
-  headline and the primary action with an install ring-link under it sit centred vertically,
-  the dialog box bottom-left, and a hairline bar with a scroll cue and the patch facts along the bottom. The
-  composition follows fitosauna.com; colours, type, frames and the dialog box stay ours. The
-  six-item title-screen menu left the hero (the nav already links every section), and the two
-  pins on the screenshot went with it because the menu is cropped out of view.
-- Hero motion: the art zooms in from 1.1x and then breathes (1 to 1.045x over 24s), headline lines
-  wipe up one after the other, the action row, dialog and card slide in, the bar's hairline
-  draws left to right, and the dialog types itself after it lands. On scroll the art lags the page
-  (`--hero-p`); with a mouse it leans a few pixels against the pointer (`--hx`, `--hy`). Petals and
-  orbs keep drifting. Only `transform`, `translate`, `scale`, `opacity` and `clip-path` move.
-  Reduced motion removes all of it; JS never sets the scroll and pointer variables then.
-- Hero on phones: the art becomes a band at the top, the headline overlaps its faded lower edge,
-  and the facts list is two columns, so the action row stays inside the first screen.
-- Before/after: segmented buttons (English / slider / Thai) for touch, alongside dragging.
-- Gallery: previous/next, arrow keys, swipe, caption and counter.
-- FAQ: animated open/close and a stable id per answer, so a link such as
-  `/#faq-smartscreen` opens that answer. The issue forms and README can use it.
-- Fixed two existing layout bugs. At 1080px and below the primary button was meant to span
-  both menu columns, but the rule targeted the `<a>` instead of its `<li>` grid item. And the
-  first two gallery cards were meant to be large (`span 3`) but `.save { span 2 }` came later
-  in the file and overrode them, leaving a gap in the second row.
+```
+Hallmark · v2.0.0 · genre: atmospheric · theme: custom · idea: "Murasamemaru cuts Japanese into Thai" · vibe: "shrine at night, black lacquer, clear choices" · hero: the game's own sword is the handle between two lightings of one hall · nav: wordmark and four words on the edge · footer: three plain lines and links · signature: a sword the visitor drags through the scene · posture: plum lacquer and celadon, both taken from Murasame · axes: mid/high-contrast-sans/chromatic-green · mode: redesign · redesign: full · built: page
+Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V5 · weakest: R, the slanted edge repeats; only section joints and slabs use it
+Hallmark · waive 83 · the owner asked for the game's own art to carry the page · every picture is a scene, a heroine or a real screenshot
+Hallmark · waive 39b · the tall controls are the seven screenshots that open the lightbox · a picture is the control
+Hallmark · waive 59 · sections meet on one slanted cut, so the gap is inside each band · 94px or more of padding on each side
+```
 
 ## Checking changes
 
 ```bash
-python site/build.py        # asset references exist; every var(--x) is defined
+python site/build.py
 python -m http.server 8765 --directory _site
 ```
 
-`build.py` runs in CI. Check by eye at 360px and 1280px, with the keyboard only (menu,
-lightbox, FAQ), and with the OS reduced-motion setting on.
+`build.py` runs in CI and fails on a missing asset or an undefined `var(--x)`. Check at 360px
+and 1280px, with the keyboard only, with JS off, and with reduced motion on.

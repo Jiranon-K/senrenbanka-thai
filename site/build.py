@@ -6,10 +6,18 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 SITE = REPO / "site"
 OUT = REPO / "_site"
-SOURCES = {"assets/shots/": REPO / "docs" / "screenshots", "assets/installer/": REPO / "docs"}
+SOURCES = {
+    "assets/shots/": REPO / "docs" / "screenshots",
+    "assets/installer/": REPO / "docs",
+    "assets/art/": SITE / "assets" / "art",
+    "assets/icon/": SITE / "assets" / "icon",
+    "assets/fonts/": SITE / "assets" / "fonts",
+}
 REF = re.compile(r"(?<![\w/.-])(?:\./)?(assets/[\w./-]+\.\w+)|/senrenbanka-thai/(assets/[\w./-]+\.\w+)")
 TOKEN_USE = re.compile(r"var\(\s*(--[\w-]+)")
 TOKEN_DEF = re.compile(r"(?<![\w-])(--[\w-]+)\s*:|@property\s+(--[\w-]+)")
+STYLE_LINK = '<link rel="stylesheet" href="styles.css">'
+SCRIPT_LINK = '<script src="app.js" defer></script>'
 JS_TOKEN = re.compile(r"""['"`](--[\w-]+)['"`]""")
 
 
@@ -28,6 +36,19 @@ def undefined_tokens() -> set[str]:
     return used - defined
 
 
+def inline_page(html: str, styles: str, script: str) -> str:
+    html = html.replace(STYLE_LINK, f"<style>\n{styles}</style>")
+    html = html.replace(SCRIPT_LINK, "")
+    return html.replace("</body>", f"<script>\n{script}</script>\n</body>")
+
+
+def write_inlined_index() -> None:
+    page = (SITE / "index.html").read_text(encoding="utf-8")
+    styles = (SITE / "styles.css").read_text(encoding="utf-8")
+    script = (SITE / "app.js").read_text(encoding="utf-8")
+    (OUT / "index.html").write_text(inline_page(page, styles, script), encoding="utf-8")
+
+
 def main() -> int:
     bad = undefined_tokens()
     if bad:
@@ -40,6 +61,7 @@ def main() -> int:
     for f in SITE.iterdir():
         if f.is_file() and f.name != "build.py":
             shutil.copy2(f, OUT / f.name)
+    write_inlined_index()
 
     refs = set()
     for f in sorted(SITE.iterdir()):

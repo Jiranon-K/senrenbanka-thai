@@ -680,6 +680,45 @@ def test_screenshots_rule():
     chk("docs/screenshots มีแต่ไฟล์ภาพ", [f for f in files if not f.lower().endswith((".webp", ".png", ".jpg"))], [])
 
 
+def test_site_art_rule():
+    print("=" * 70)
+    print("R12 — ภาพจากเกมบนหน้าเว็บเป็น WebP และกว้างไม่เกิน 1920 px")
+    if not _has_pil("R12 site art"):
+        return
+    from PIL import Image
+    art = os.path.join(P.REPO, "site", "assets", "art")
+    files = sorted(os.listdir(art)) if os.path.isdir(art) else []
+    wide = []
+    for f in [name for name in files if name.endswith(".webp")]:
+        with Image.open(os.path.join(art, f)) as im:
+            if im.width > 1920:
+                wide.append("%s %dpx" % (f, im.width))
+    chk("ภาพหน้าเว็บกว้างไม่เกิน 1920 px", wide, [])
+    chk("site/assets/art มีแต่ไฟล์ WebP", [f for f in files if not f.endswith(".webp")], [])
+    chk("ไอคอนเว็บกว้างไม่เกิน 192 px", _wider_than("site/assets/icon", 192), [])
+    chk("ภาพใน README กว้างไม่เกิน 1600 px", _wider_than("docs/readme", 1600), [])
+
+
+def _wider_than(folder, limit):
+    from PIL import Image
+    base = os.path.join(P.REPO, *folder.split("/"))
+    wide = []
+    for f in sorted(os.listdir(base)):
+        if f.endswith(".svg"):
+            continue
+        with Image.open(os.path.join(base, f)) as im:
+            if im.width > limit:
+                wide.append("%s %dpx" % (f, im.width))
+    return wide
+
+
+def test_readme_art():
+    print("=" * 70)
+    print("R21 — ภาพความคืบหน้าใน README ตรงกับตาราง (แก้ด้วย python tools/readme_art.py)")
+    import readme_art
+    chk("ภาพความคืบหน้าตรงกับตาราง", readme_art.stale_files(), [])
+
+
 def test_no_comments():
     print("=" * 70)
     print("code rules — โค้ดไม่มีคอมเมนต์หรือ docstring")
@@ -782,6 +821,8 @@ def main():
     test_ui_labels()
     test_ui_render_helpers()
     test_screenshots_rule()
+    test_site_art_rule()
+    test_readme_art()
     test_no_comments()
     test_translation_lint()
 
