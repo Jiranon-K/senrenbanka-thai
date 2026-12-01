@@ -10,6 +10,7 @@ SOURCES = {
     "assets/shots/": REPO / "docs" / "screenshots",
     "assets/installer/": REPO / "docs",
     "assets/art/": SITE / "assets" / "art",
+    "assets/icon/": SITE / "assets" / "icon",
     "assets/fonts/": SITE / "assets" / "fonts",
 }
 REF = re.compile(r"(?<![\w/.-])(?:\./)?(assets/[\w./-]+\.\w+)|/senrenbanka-thai/(assets/[\w./-]+\.\w+)")

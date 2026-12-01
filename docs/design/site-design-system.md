@@ -52,7 +52,9 @@ colour. The colours are plum lacquer and celadon, both taken from Murasame.
 - `prefers-reduced-motion: reduce` removes every animation and transition.
 - Scroll motion uses `animation-timeline: view()` inside `@supports`.
 - New colours go in as tokens on `:root`.
-- Game art under `site/assets/art/` follows R12 in [RULES.md](../RULES.md).
+- The tab icons under `site/assets/icon/` are the head of the chibi Murasame on `--color-plum-2`.
+- The README pictures under `docs/readme/` use the same tokens, fonts and art as the page.
+- Game art under `site/assets/` and `docs/readme/` follows R12 in [RULES.md](../RULES.md).
 - Fonts under `site/assets/fonts/` are subsets from Google Fonts, all under the OFL. After a
   change to Japanese text, rebuild `zen-kaku-700-ja.woff2` with the new characters.
 
