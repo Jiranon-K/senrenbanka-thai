@@ -18,3 +18,7 @@ jobs:
         run: python tools/test_pipeline.py
       - name: Site build
         run: python site/build.py
+      - name: Review tests
+        run: python -m unittest tools.review.test_code_rules tools.review.test_lint tools.review.test_stages tools.test_text_rules
+      - name: Translation text
+        run: python tools/text_rules.py
