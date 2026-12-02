@@ -13,7 +13,6 @@ tools/
   port_r18.py    สายแปล R18 (align ด้วยข้อความ JP ไม่ใช่ index)
   tsv.py         งานประจำวันกับ thai_work/th/*.tsv : dump / merge / align
   mt.py          แปลด้วย Claude API (Message Batches) ผูกกับ idx + ตรวจบรรทัดเลื่อน
-  hfilter.py     คัดบรรทัดฉาก H ออกจาก R18 ก่อนส่ง mt.py
   thai_marks.py  จัดตำแหน่งวรรณยุกต์ไม่ให้จมกับสระบน
   ui_assets.py   ข้อความเมนู/ระบบใน data.xp3 : pack-text (ดู docs/ui-translation.md)
   ui_render.py   วาดไทยทับเมนูภาพ ตามตาราง ui_labels.tsv -> thai_work/ui/th/ (pip: uharfbuzz freetype-py)
