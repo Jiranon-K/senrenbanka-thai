@@ -52,6 +52,9 @@ Register — match the original, never coarser
 - Genjuurou (grandfather): stern, ข้า / เจ้า.  Yasuharu: gentle, ผม.  Mizuha: ฉัน, dry.
 - Narration lines (no speaker) are Masaomi's inner voice: ผม, plain literary Thai.
 
+Content
+- A flirtatious or mildly suggestive story line becomes all-ages-safe Thai: keep the meaning and the speaker's voice, use everyday words, no explicit body terms, no crude slang, no added or sharpened sexual meaning.
+
 Use the preceding-context lines only to understand who is speaking; do not translate them."""
 
 
