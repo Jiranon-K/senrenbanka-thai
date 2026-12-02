@@ -776,6 +776,14 @@ def test_thai_shared_with_later_slots():
     chk("บทที่ใช้ข้อความร่วมมีเฉพาะที่ประกาศไว้", sorted(corpus.SHARES_THAI_WITH_LATER_SLOTS), ["114"])
 
 
+def test_mt_has_no_r18_route():
+    print("=" * 70)
+    print("mt — ไม่มีทางส่งบท R18 ไปแปล")
+    import mt
+    chk("mt รับเฉพาะ strings_cn.csv", sorted(mt.CSVS), ["cn"])
+    chk("ไม่มีคำสั่ง merge-r18", hasattr(mt, "cmd_merge_r18"), False)
+
+
 def test_translation_lint():
     print("=" * 70)
     print("translation rules — ไม่มีข้อผิดระดับ major จากตัวตรวจเชิงกล (docs/TRANSLATION_RULES.md)")
@@ -824,6 +832,7 @@ def main():
     test_site_art_rule()
     test_readme_art()
     test_no_comments()
+    test_mt_has_no_r18_route()
     test_translation_lint()
 
     print("=" * 70)

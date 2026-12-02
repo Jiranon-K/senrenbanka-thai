@@ -17,8 +17,7 @@ PRICE = {"input": 2.00, "cache_write": 2.50, "cache_read": 0.20, "output": 10.00
 
 MT = os.path.join(P.WORK, "mt")
 USAGE_LOG = os.path.join(MT, "usage.jsonl")
-HFLAGS = os.path.join(MT, "hflags_r18.json")
-CSVS = {"cn": P.CSV_CN, "r18": P.CSV_R18}
+CSVS = {"cn": P.CSV_CN}
 
 STYLE = """You translate the Japanese visual novel "Senren＊Banka" (Yuzusoft) into natural, fluent Thai
 for a fan patch. You get the Japanese original (authoritative) and the official English
@@ -79,10 +78,6 @@ def system_blocks() -> list:
              "cache_control": {"type": "ephemeral"}}]
 
 
-def h_files() -> set:
-    return {prefix(s["file"]) for s in json.load(open(P.SCENARIOS, encoding="utf-8")) if s.get("is_h")}
-
-
 prefix = tsv_mod.prefix
 
 
@@ -99,24 +94,13 @@ def is_marker(r: dict) -> bool:
 
 def chunks(which: str, files: list, retranslate_all: bool, exclude=()):
     rows = load_rows(which)
-    skip = h_files()
     by = {}
     for r in rows:
         by.setdefault(prefix(r["file"]), []).append(r)
-    hflags = {k: set(v) for k, v in json.load(open(HFLAGS, encoding="utf-8")).items()} \
-        if which == "r18" and os.path.exists(HFLAGS) else {}
     for pf in sorted(by):
         if (files and pf not in files) or pf in exclude:
             continue
-        if pf in skip:
-            print("skip H scenario", pf)
-            continue
         lines = by[pf]
-        if which == "r18":
-            if pf not in hflags:
-                print("skip %s: not classified by hfilter.py" % pf)
-                continue
-            lines = [r for r in lines if r["idx"] not in hflags[pf]]
         todo, copied = [], {}
         for i, r in enumerate(lines):
             if is_marker(r) or not (retranslate_all or not r["th"].strip()):
@@ -345,27 +329,6 @@ def cmd_merge(a):
         print("%s: %d lines from mt, %d -> %d in th/" % (pf, len(new), before, len(cur)))
 
 
-def cmd_merge_r18(a):
-    os.makedirs(P.TH_R18_DIR, exist_ok=True)
-    rows = load_rows("r18")
-    for pf in a.prefix:
-        new = json.load(open(os.path.join(MT, "r18", pf + ".json"), encoding="utf-8"))
-        order = [r["idx"] for r in rows if prefix(r["file"]) == pf and r["idx"] in new]
-        with open(os.path.join(P.TH_R18_DIR, pf + ".tsv"), "w", encoding="utf-8") as fh:
-            for i in order:
-                fh.write("%s\t%s\n" % (i, new[i].replace("\t", " ")))
-        n = 0
-        for r in rows:
-            if prefix(r["file"]) == pf and r["idx"] in new and not r["th"].strip():
-                r["th"], r["src"] = new[r["idx"]], "TH_R18"
-                n += 1
-        print("%s: %d lines -> th_r18/%s.tsv, %d filled in strings_r18.csv" % (pf, len(order), pf, n))
-    with open(CSVS["r18"], "w", encoding="utf-8-sig", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()))
-        w.writeheader()
-        w.writerows(rows)
-
-
 def cmd_wait(a):
     key = load_key()
     while True:
@@ -407,8 +370,7 @@ if __name__ == "__main__":
     sub.add_parser("collect").add_argument("batch_id")
     sub.add_parser("wait").add_argument("batch_id", nargs="+")
     sub.add_parser("merge").add_argument("prefix", nargs="+")
-    sub.add_parser("merge-r18").add_argument("prefix", nargs="+")
     sub.add_parser("cost")
     a = ap.parse_args()
-    {"sync": cmd_sync, "submit": cmd_submit, "collect": cmd_collect, "wait": cmd_wait, "merge": cmd_merge, "merge-r18": cmd_merge_r18,
+    {"sync": cmd_sync, "submit": cmd_submit, "collect": cmd_collect, "wait": cmd_wait, "merge": cmd_merge,
      "cost": cmd_cost}[a.cmd](a)
