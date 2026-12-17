@@ -2,6 +2,7 @@
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import paths as P
+import thai_marks
 
 VAR = P.FONT_VARIANTS
 SHS = os.path.join(P.EXTRACT_DATA, "font")
@@ -12,11 +13,20 @@ EDITS = {
 }
 
 
+def missing_placed_marks(path: str) -> list[int]:
+    from fontTools.ttLib import TTFont
+    cmap = TTFont(path).getBestCmap()
+    return sorted(code for code in thai_marks.CODEPOINTS.values() if code not in cmap)
+
+
 def apply_fonts(ar):
     before = ar.replaced
     for name, (vfile, pfile) in EDITS.items():
         entry = ar.find(name)
         assert entry is not None, f"ไม่พบ {name} ใน data.xp3"
+        missing = missing_placed_marks(os.path.join(VAR, vfile))
+        assert not missing, (f"{vfile} ขาด glyph วรรณยุกต์ {len(missing)} ตัว "
+                             "— รัน build_thai_font.py marks ก่อน")
         with open(os.path.join(VAR, vfile), "rb") as f: variant = f.read()
         with open(os.path.join(SHS, pfile), "rb") as f: plain = f.read()
         assert ar.replace(entry, variant, plain), f"{vfile} ใหญ่เกินช่องเดิม"
