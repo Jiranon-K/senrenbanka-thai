@@ -110,7 +110,7 @@ Windows เตือนเพราะตัวติดตั้งไม่ไ
 หรือใช้ `install.bat` ในซิปแทน โดยวางไฟล์ทั้งหมดในโฟลเดอร์เกมก่อน
 
 ```powershell
-Get-FileHash senrenbanka-thai-patch-v1.5.zip
+Get-FileHash senrenbanka-thai-patch-v1.5.1.zip
 ```
 
 </details>
@@ -120,6 +120,14 @@ Get-FileHash senrenbanka-thai-patch-v1.5.zip
 
 1. เช็กว่าเลือก **ภาษาไทย** ใน Config แล้ว Language (ก่อน v1.3.1 ช่องนี้ชื่อ Chinese (Simplified))
 2. ถ้ายังเป็นจีนทั้งเกม แปลว่าแพตช์ R18 เขียนทับ ให้รัน `uninstall.bat` แล้วลงใหม่
+
+</details>
+
+<details>
+<summary><b>ตัวติดตั้งไม่ยอมให้ติ๊กฉาก R18</b></summary>
+
+ส่วนใหญ่เกิดหลัง Steam อัปเดตเกมหรือกด Verify integrity เพราะ Steam จะเอา `patch_extra.xp3` ของตัวเองมาทับไฟล์ของแพตช์ R18
+ตัวติดตั้งจะบอกชื่อไฟล์ที่ไม่ตรงไว้ใต้รายการ ให้ลงแพตช์ R18 ซ้ำอีกรอบ แล้วค่อยเปิดตัวติดตั้งแพตช์ไทย
 
 </details>
 
