@@ -63,6 +63,15 @@ def mb(n: int) -> str:
     return "%.1f GB" % (m / 1024) if m >= 1024 else "%d MB" % round(m)
 
 
+def r18_locked_text(bad: list[str]) -> str:
+    if "adult.xp3" in bad:
+        return ("adult.xp3 ในเครื่องนี้เป็นแพตช์ R18 คนละ build จึงแปะไทยให้ไม่ได้ "
+                "— ลงเวอร์ชัน all-ages ได้ตามปกติ (จะปิด adult.xp3 ไว้)")
+    return ("%s ไม่ใช่ไฟล์จากแพตช์ R18 (Steam อาจเขียนทับตอนอัปเดตเกม) "
+            "— ลงแพตช์ R18 ซ้ำแล้วค่อยติดตั้ง หรือลงเวอร์ชัน all-ages ได้ตามปกติ"
+            % " และ ".join(bad))
+
+
 class Installer:
 
     def __init__(self):
@@ -80,6 +89,7 @@ class Installer:
         self.busy = False
         self.installed = False
         self.r18_locked = False
+        self.r18_bad: list[str] = []
         self.w_r18_row = None
         self._debounce = None
 
@@ -481,6 +491,7 @@ class Installer:
             if bad and set(bad) <= r18_names:
                 p.include_r18 = False
                 self.r18_locked = True
+                self.r18_bad = bad
                 self.render_components()
                 self.show("components")
                 return
@@ -576,9 +587,7 @@ class Installer:
             self.w_comps_foot.config(
                 text="เครื่องนี้ไม่ได้ลงแพตช์ R18 — ติดตั้งเป็นเวอร์ชัน all-ages")
         elif self.r18_locked:
-            self.w_comps_foot.config(
-                text="adult.xp3 ในเครื่องนี้เป็นแพตช์ R18 คนละ build จึงแปะไทยให้ไม่ได้ "
-                     "— ลงเวอร์ชัน all-ages ได้ตามปกติ (จะปิด adult.xp3 ไว้)")
+            self.w_comps_foot.config(text=r18_locked_text(self.r18_bad))
         elif p.include_r18:
             self.w_comps_foot.config(
                 text="เวอร์ชัน R18 — ฉาก R18 จะเป็นภาษาไทยด้วย")

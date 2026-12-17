@@ -552,6 +552,10 @@ def test_flow(inst):
         inst.r18_locked = True
         inst.toggle_r18()
         chk("ล็อกแล้วติ๊กไม่ได้ (adult.xp3 คนละ build)", inst.plan.include_r18, True)
+        chk_true("patch_extra.xp3 ผิด -> ข้อความชี้ patch_extra.xp3 ไม่โทษ adult.xp3",
+                 gui.r18_locked_text(["patch_extra.xp3"]).startswith("patch_extra.xp3"))
+        chk_true("adult.xp3 ผิด -> ข้อความชี้ adult.xp3",
+                 gui.r18_locked_text(["adult.xp3", "patch_extra.xp3"]).startswith("adult.xp3"))
         inst.r18_locked = False
     chk("ปุ่มย้อนกลับโผล่", inst.b_back.winfo_manager(), "pack")
     chk("ขั้นที่ 1 กลายเป็น 'ผ่านแล้ว'", inst.w_steps[0][0].cget("bg"), T.ACCENT_300)
